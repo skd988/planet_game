@@ -1,12 +1,15 @@
 extends RigidBody2D
 
-var gravity_constant = 100
+var gravity_constant = 10000000
 @export var size := 1.0
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @export var drift_direction := Vector2.ZERO
 @export var force := 0.0
+var base_force = 0.1
+var base_torque_force = 1000
 @export var in_creation = true
+@export var is_static = false
 
 func _ready() -> void:
 	change_size(size)
@@ -22,11 +25,11 @@ func change_size(new_size: float) -> void:
 	sprite_2d.scale.x = new_size
 	sprite_2d.scale.y = new_size
 
-func apply_gravity(planets) -> void:
+func apply_gravity(planets, delta) -> void:
 	for planet in planets:
 		var dir = position.direction_to(planet.position)
 		var dist = position.distance_squared_to(planet.position)
-		apply_force(dir * (mass * planet.mass * gravity_constant) / dist)
+		apply_force(delta * dir * mass * planet.mass * gravity_constant / dist)
 
 func _input(event):
 	if event is InputEventMouseButton and not event.is_pressed() and in_creation:
@@ -34,11 +37,11 @@ func _input(event):
 
 		drift_direction = (position - get_viewport().get_mouse_position())
 		force = drift_direction.length()
-		
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+		apply_impulse(base_force * drift_direction * force)
+
 func _physics_process(delta: float) -> void:
 	if in_creation:
 		change_size(size + 0.1)
-	apply_force(drift_direction * force)
-	drift_direction = linear_velocity.normalized()
-	apply_torque(100*size**2)
+	apply_torque(base_torque_force * size ** 2 * delta)
+	if is_static:
+		apply_force(-linear_velocity * delta)

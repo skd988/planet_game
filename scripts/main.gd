@@ -16,7 +16,7 @@ func _physics_process(delta: float) -> void:
 	#	curr_planet.change_size(curr_planet.size + 0.1)
 	var planets = get_tree().get_nodes_in_group('planets')
 	for planet in planets:
-		planet.apply_gravity(planets.filter(func(planet_comp): return planet != planet_comp))
+		planet.apply_gravity(planets.filter(func(planet_comp): return planet != planet_comp), delta)
 	
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == 1 and event.is_pressed():
