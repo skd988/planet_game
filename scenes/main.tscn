@@ -1,20 +1,6 @@
 [gd_scene format=3 uid="uid://lvbn16ic3rt4"]
 
-[ext_resource type="Script" path="res://main.gd" id="1_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://cndpv1l3oshd8" path="res://scenes/planet.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bqqkysibv1x5p" path="res://scripts/main.gd" id="1_0wfyh"]
 
 [node name="Main" type="Node" unique_id=137732434]
-script = ExtResource("1_0xm2m")
-
-[node name="Planet4" parent="." unique_id=187594574 groups=["planets"] instance=ExtResource("1_ig7tw")]
-position = Vector2(780, 326)
-size = 3
-force = 1
-
-[node name="Planet2" parent="." unique_id=755883149 groups=["planets"] instance=ExtResource("1_ig7tw")]
-position = Vector2(606, 429)
-size = 10
-angle = 70
-
-[node name="Planet3" parent="." unique_id=1295119012 groups=["planets"] instance=ExtResource("1_ig7tw")]
-position = Vector2(617, 158)
+script = ExtResource("1_0wfyh")

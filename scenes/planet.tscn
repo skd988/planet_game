@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cndpv1l3oshd8"]
 
-[ext_resource type="Script" path="res://planet.gd" id="1_mtr83"]
+[ext_resource type="Script" uid="uid://djsgx1r08orej" path="res://scripts/planet.gd" id="1_h8ms6"]
 [ext_resource type="Texture2D" uid="uid://bxiyfridjycij" path="res://assets/planets/sprite_009.png" id="2_a75xc"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_tiyi2"]
@@ -11,7 +11,8 @@ radius = 14.0
 [node name="Planet" type="RigidBody2D" unique_id=187594574]
 physics_material_override = SubResource("PhysicsMaterial_tiyi2")
 gravity_scale = 0.0
-script = ExtResource("1_mtr83")
+script = ExtResource("1_h8ms6")
+size = 0.1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=104752476]
 texture = ExtResource("2_a75xc")
