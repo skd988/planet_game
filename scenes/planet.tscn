@@ -15,6 +15,7 @@ script = ExtResource("1_h8ms6")
 size = 0.1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=104752476]
+texture_filter = 2
 texture = ExtResource("2_a75xc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=146935382]

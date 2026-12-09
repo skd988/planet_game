@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="planets"
-run/main_scene="uid://c4ub1lff5xvij"
+run/main_scene="uid://lvbn16ic3rt4"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
