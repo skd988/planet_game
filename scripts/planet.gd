@@ -1,4 +1,4 @@
-extends RigidBody2D
+class_name Planet extends RigidBody2D
 
 var gravity_constant = 10000000
 @export var size := 1.0
@@ -13,6 +13,8 @@ var base_torque_force = 1000
 
 func _ready() -> void:
 	change_size(size)
+	if is_static:
+		set_sleeping(true)
 
 func set_texture(planet_asset):	
 	sprite_2d.texture = ImageTexture.create_from_image(Image.load_from_file(planet_asset))
@@ -43,5 +45,16 @@ func _physics_process(delta: float) -> void:
 	if in_creation:
 		change_size(size + 0.1)
 	apply_torque(base_torque_force * size ** 2 * delta)
-	if is_static:
-		apply_force(-linear_velocity * delta)
+	if is_static and linear_velocity != Vector2.ZERO:
+		apply_impulse(-linear_velocity)
+
+func _on_body_entered(body: Node) -> void:
+	if body is Planet:
+		var bigger
+		var smaller
+		if body.mass > mass:
+			bigger = body
+			smaller = self
+			bigger.change_size(bigger.size + smaller.size)
+			smaller.queue_free()
+		

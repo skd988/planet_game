@@ -2,6 +2,8 @@ extends Node
 
 var planet_scene = preload("res://scenes/planet.tscn")
 
+@onready var sun: RigidBody2D = $Sun
+
 var planets_assets
 var planet_index = 0
 
@@ -9,6 +11,7 @@ var planet_index = 0
 func _ready() -> void:
 	planets_assets = Array(DirAccess.open('res://assets/planets/').get_files()).filter(func(path): return path.ends_with('.png')).map(func(path): return 'res://assets/planets/' + path)
 	planets_assets.shuffle()
+	#sun.set_texture("res://assets/planets/sprite_007.png")
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
